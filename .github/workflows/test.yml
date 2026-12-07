@@ -3,12 +3,22 @@ name: workflows
 on: push
 
 jobs:
-  first_job:
-     runs-on: ubuntu-latest
-     steps:
-       - name: job to print the message
-         run: echo "print my  message"
 
-       - name: check previous exexcutio
-         if: success()
-         run: echo "every part of code is sucessful"
+  first_job:
+    runs-on: ubuntu-latest
+    defaults:
+       run: 
+         working-directory: myapp
+
+    steps:
+      - name: put code in machine
+        uses: actions/checkout@v4
+
+      - name: setup node env
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: myapp/package-lock.json
+      - name: install depedency
+        run: npm ci
