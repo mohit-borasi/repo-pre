@@ -1,14 +1,20 @@
-name:  expression
+name: workflow
 
-on: push 
+on: push
 
 jobs:
-  expre_job:
-     runs-on: ubuntu-latest
-     steps:
-       - name: just print value
-         run: echo "print my first message"
+   first_job:
+      runs-on: ubuntu-latest
+      steps:
+        - name: put code in machine
+          uses: actions/checkout@v4
 
-       - name: show repo
-         run:  echo "repo  is ${{github.repository}}"
-         
+        - name: setup node env
+          uses: actions/setup-node@v4
+          with:
+            node-version: 24
+            cache: npm
+
+        - name: install depedency
+          run: npm ci
+
